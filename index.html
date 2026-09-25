@@ -273,7 +273,7 @@
             <div class="screen-border">
             <div class="screen">
                     <div style="font-size: 14px; margin-bottom: 10px;"></div>
-                    <div style="font-size: 48px; font-weight: bold; letter-spacing: -2px;">HELLO</div>
+                    <div id="hello-text" style="font-size: 48px; font-weight: bold; letter-spacing: -2px;">HELLO</div>
                     <div class="click-text" style="font-size: 20px; margin-top: 10px; border: 3px solid rgb(244, 242, 242); padding: 5px 15px; border-radius: 5px;">LAUNCH</div>
                 </div>
                 </div>
@@ -660,6 +660,9 @@ function openPortfolio() {
     const sound = document.getElementById('startup-sound');
     sound.play().catch(e => console.log("Sound blocked"));
 
+    // Boot screen is done: stop the HELLO scramble (saves a timer)
+    stopBootTextEffects();
+
     const landing = document.getElementById('landing');
     landing.style.opacity = '0';
     landing.style.transform = 'scale(3)';
@@ -744,6 +747,57 @@ function playEntrance(pageEl) {
         { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out', clearProps: 'all' }
     );
 }
+
+// --- HELLO SCRAMBLE-AND-REVEAL (ReactBits-style, ported to vanilla JS) ---
+const SCRAMBLE_CHARS = '!<>-_\\/[]{}—=+*^?#@$%&*';
+let stopHelloScramble = null;
+
+function scrambleOnce(el, text, speed, lockEvery, holdFrames) {
+    if (prefersReducedMotion) { el.textContent = text; return null; }
+    let frames = 0, locked = 0, done = false;
+    const iv = setInterval(() => {
+        if (done) return;
+        frames++;
+        if (frames >= holdFrames && frames % lockEvery === 0 && locked < text.length) locked++;
+        let out = '';
+        for (let k = 0; k < text.length; k++) {
+            out += k < locked ? text[k] : SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+        }
+        el.textContent = out;
+        if (frames >= holdFrames && locked >= text.length) {
+            el.textContent = text;
+            done = true;
+        }
+    }, speed);
+    return function stop() { clearInterval(iv); el.textContent = text; };
+}
+
+function scrambleLoop(el, text, opts) {
+    if (prefersReducedMotion) { el.textContent = text; return function () {}; }
+    const { speed = 28, lockEvery = 3, holdFrames = 6, loopGap = 4200 } = opts;
+    let running = true, stop = null, t = null;
+    const play = () => {
+        if (!running) return;
+        if (stop) stop();
+        stop = scrambleOnce(el, text, speed, lockEvery, holdFrames);
+        t = setTimeout(play, loopGap + text.length * speed * lockEvery);
+    };
+    play();
+    return function stopAll() { running = false; clearTimeout(t); if (stop) stop(); };
+}
+
+function startBootTextEffects() {
+    const helloEl = document.getElementById('hello-text');
+    if (helloEl) {
+        stopHelloScramble = scrambleLoop(helloEl, 'HELLO', { speed: 28, lockEvery: 3, holdFrames: 6, loopGap: 7000 });
+    }
+}
+
+function stopBootTextEffects() {
+    if (stopHelloScramble) { try { stopHelloScramble(); } catch (e) {} stopHelloScramble = null; }
+}
+
+setTimeout(startBootTextEffects, 400);
     </script>
 </body>
 </html>
