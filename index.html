@@ -179,7 +179,6 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            opacity: 0;
             background-image: url('lilyhomelight.png');
             background-repeat: no-repeat;
             background-size: cover;
@@ -189,10 +188,9 @@
 
             /* Keep it fixed so it doesn't scroll with content */
             background-attachment: fixed;
-            transition: opacity 0.5s ease-in;
         }
 
-        .active-page { display: flex !important; opacity: 1 !important; }
+        .active-page { display: flex !important; }
 
         /* --- Retro Window Styling --- */
         .window {
@@ -630,10 +628,11 @@
         </div>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
     <script>
         // FUNCTION 1: The Initial Boot
         // Add a 'silent' parameter with a default of 'false'
-        
+
 function showSection(sectionId, silent = false) {
     const allPages = document.querySelectorAll('.page-content');
     allPages.forEach(page => {
@@ -649,6 +648,9 @@ function showSection(sectionId, silent = false) {
 
     const target = document.getElementById(sectionId);
     target.classList.add('active-page');
+
+    // Play the window entrance animation (fade + rise in on open)
+    playEntrance(target);
 }
 function click_for_others(){
     const sound = document.getElementById('click-sound');
@@ -729,6 +731,19 @@ function logVisit() {
 
 // Call it
 logVisit();
+
+// --- WINDOW ENTRANCE ANIMATION (fade + rise in on open) ---
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function playEntrance(pageEl) {
+    if (!window.gsap || prefersReducedMotion) return;
+    const win = pageEl.querySelector('.window');
+    if (!win) return;
+    gsap.fromTo(win,
+        { autoAlpha: 0, y: 40 },
+        { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out', clearProps: 'all' }
+    );
+}
     </script>
 </body>
 </html>
