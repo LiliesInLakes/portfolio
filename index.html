@@ -281,19 +281,8 @@
 
         <div class="monitor-frame"></div>
     </div>
-    <!-- <div id="landing" onclick="openPortfolio()">
-        <div class="computer">
-            <div class="screen-border">
-                <div class="screen">
-                    Text elements centered over the image
-                    <div style="font-size: 14px; margin-bottom: 10px;"></div>
-                    <div style="font-size: 48px; font-weight: bold; letter-spacing: -2px;">HELLO_</div>
-                    <div class="click-text" style="font-size: 18px; margin-top: 10px; border: 2px solid rgb(0, 0, 0); padding: 5px 15px; border-radius: 5px;">LAUNCH</div>
-                </div>
-            </div>
-        </div>
-        <div class="click-text">CLICK TO BOOT</div>
-    </div> -->
+    
+
     <div id="Archived-Folder" class="page-content">
         <div class="window">
             <div class="title-bar">
@@ -306,6 +295,8 @@
             </div>
         </div>
     </div>
+
+
     <div id="about-page" class="page-content">
         <div class="window">
             <div class="title-bar">
@@ -389,11 +380,13 @@
             </div>
         </div>
     </div>
+
+
     <div id="RL-exp" class="page-content">
         <div class="window">
             <div class="title-bar">
                 <div class="back-btn" onclick="showSection('projects-page')"><-</div>
-                <span class="title-text">Reinforcement Learning</span>
+                <span class="title-text">REINFORCEMENT LEARNING</span>
                 <div style="width:20px"></div>
             </div>
             <!-- <div class="nav-menu">
@@ -416,6 +409,8 @@
             </div>
         </div>
     </div>
+
+
     <div id="SymbolsClassifier" class="page-content">
         <div class="window">
             <div class="title-bar">
@@ -505,9 +500,9 @@
             <div class="window-content">
                 <h2>150 KB Image Classifier</h2>
                 <hr>
-                <p>It is a highly compressed image classifier trained solely on the STL 10 dataset. It utilises conversion to int8 and quantization techniques to achieve a 150 KB model size. That is about 0.4 seconds of scrolling or 9 seconds of music. Quantization decreased the model size by 4 times (580 KB to 150 KB). 
-                    <br><br>Its accuracy is 71.6%. We used cosine anneling and semi supervised learning to increase the dataset it can be trained on (STL 10 dataset has more unlabelled images than labelled images). We also used cutmix and mixup augmentation to increase its accuracy. I realised that training it first on some plain unedited data and then using augmented data boosts accuracy. Another find was that the model’s accuracy increased when we put the batch sizes of unlabelled and labelled loaders in a ratio (we used a ratio of 6 for our final model).</p>
-                <p>It won 2nd place in our college hackathon.</p>
+                <p>This is a highly compressed image classifier trained solely on the STL 10 dataset. It utilises conversion to int8 and quantization techniques to achieve a 150 KB model size. That is about 0.4 seconds of scrolling or 9 seconds of music. Quantization decreased the model size by 4 times (580 KB to 150 KB). 
+                    <br><br>Its accuracy is 71.6%. I used cosine anneling and semi supervised learning to increase the dataset it can be trained on (STL 10 dataset has more unlabelled images than labelled images). This also used cutmix and mixup augmentation to increase its accuracy. I realised that training it first on some plain unedited data and then using augmented data boosts accuracy. Another find was that the model’s accuracy increased when we put the batch sizes of unlabelled and labelled loaders in a ratio (we used a ratio of 6 for our final model).</p>
+                <p>This won 2nd place in our college hackathon.</p>
                 <a href="https://github.com/LiliesInLakes/Submission" target="_blank">Source code</a>
                 <br>
                 <img src="marvelspecs.jpeg" alt="Specs" style="width:485px;height:240px;">
@@ -515,6 +510,8 @@
             </div>
         </div>
     </div>
+
+
     <div id="Hangman" class="page-content">
         <div class="window">
             <div class="title-bar">
@@ -529,13 +526,15 @@
             <div class="window-content">
                 <h2>Hangman</h2>
                 <hr>
-                <p>It is a hangman game coded in Python. You have four lives. I made this game to improve my Python coding skills and because I was bored.</p>
+                <p>This is a hangman game coded in Python. You have four lives. I made this game to improve my Python coding skills and because I was bored.</p>
                 <br>
                 <a href="https://github.com/LiliesInLakes/Hangman-game" target="_blank">Source code</a>
                 <!-- <p onclick="https://github.com/LiliesInLakes/Symbols-Classifier">https://github.com/LiliesInLakes/Symbols-Classifier</p> -->
             </div>
         </div>
     </div>
+
+
     <div id="Summer_Research" class="page-content">
         <div class="window">
             <div class="title-bar">
@@ -558,6 +557,34 @@
             </div>
         </div>
     </div>
+
+
+
+    <div id="CawCaw" class="page-content">
+        <div class="window">
+            <div class="title-bar">
+                <div class="back-btn" onclick="showSection('projects-page')"><-</div>
+                <span class="title-text">DESKTOP PET</span>
+                <div style="width:20px"></div>
+            </div>
+            <!-- <div class="nav-menu">
+                <button onclick="showSection('about-page')">About</button>
+                <button onclick="showSection('projects-page')">Projects</button>
+            </div> -->
+            <div class="window-content">
+                <h2>Caw Cawmpanion</h2>
+                <hr>
+                <p>This is a crow that moves around in your pc screen. You can pick it up and drop it anywhere and it changes its animation randomly after hitting the screen's boundary. It has three animation styles: walking, flying and eating.</p>
+                <p>This is built on Godot.</p>
+                <a href="https://github.com/LiliesInLakes/pc-companion" target="_blank">Source code</a><br>
+                <video width="320" height="240" controls autoplay muted>
+                    <source src="CawCawmpanion.mov" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </div>
+    </div>
+    
     <div id="QPG" class="page-content">
         <div class="window">
             <div class="title-bar">
@@ -613,6 +640,8 @@
                     <li onclick="showSection('SymbolsClassifier')">Symbol_Classifier.keras</li>
                     <br>
                     <li onclick="showSection('Photobooth')">Photobooth.py</li>
+                    <br>
+                    <li onclick="showSection('CawCaw')">Caw_Cawmpanion.godot</li>
                     <br>
                     <li onclick="loadExternalFolder('Archived-Folder', 'bandit.html')">Bandit_Games.sh</li>
                     <br>
