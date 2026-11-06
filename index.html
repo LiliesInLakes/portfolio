@@ -500,7 +500,8 @@
             <div class="window-content">
                 <h2>150 KB Image Classifier</h2>
                 <hr>
-                <p>This is a highly compressed image classifier trained solely on the STL 10 dataset. It utilises conversion to int8 and quantization techniques to achieve a 150 KB model size. That is about 0.4 seconds of scrolling or 9 seconds of music. Quantization decreased the model size by 4 times (580 KB to 150 KB). 
+                <p>This is a highly compressed image classifier trained solely on the STL 10 dataset. It is a CNN with convolution layers, Batch normalisation, Max pooling and global average pooling.</p>
+                <p>It utilises conversion to int8 and quantization techniques to achieve a 150 KB model size. That is about 0.4 seconds of scrolling or 9 seconds of music. Quantization decreased the model size by 4 times (580 KB to 150 KB). 
                     <br><br>Its accuracy is 71.6%. I used cosine anneling and semi supervised learning to increase the dataset it can be trained on (STL 10 dataset has more unlabelled images than labelled images). This also used cutmix and mixup augmentation to increase its accuracy. I realised that training it first on some plain unedited data and then using augmented data boosts accuracy. Another find was that the model’s accuracy increased when we put the batch sizes of unlabelled and labelled loaders in a ratio (we used a ratio of 6 for our final model).</p>
                 <p>This won 2nd place in our college hackathon.</p>
                 <a href="https://github.com/LiliesInLakes/Submission" target="_blank">Source code</a>
@@ -635,7 +636,7 @@
                     <br>
                     <li onclick="showSection('RL-exp')">Reinforcement_Learning.py</li>
                     <br>
-                    <li onclick="showSection('Marvel-classifier')">Marvel.pth</li>
+                    <li onclick="showSection('Marvel-classifier')">STL10_Classifier.pth</li>
                     <br>
                     <li onclick="showSection('SymbolsClassifier')">Symbol_Classifier.keras</li>
                     <br>
